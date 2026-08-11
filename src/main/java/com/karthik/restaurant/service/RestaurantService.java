@@ -37,6 +37,5 @@ public class RestaurantService {
 //        return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
         // single expression in function style
         return restaurant.map(value -> new ResponseEntity<>(RestaurantMapper.INSTANCE.mapRestaurantToRestaurantDTO(value), HttpStatus.OK)).orElseGet(() -> new ResponseEntity<>(null, HttpStatus.NOT_FOUND));
-
     }
 }

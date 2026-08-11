@@ -1,4 +1,5 @@
 FROM eclipse-temurin:17-jdk-alpine
-WORKDIR /opt
-COPY target/*.jar /opt/app.jar
-ENTRYPOINT exec java $JAVA_OPTS -jar app.jar
+ARG JAR_FILE=target/*.jar
+COPY ${JAR_FILE} restaurant-listing.jar
+ENTRYPOINT ["java", "-jar", "/restaurant-listing.jar"]
+EXPOSE 9091
